@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+      - name: Check formatting
+        run: test -z "$(gofmt -l .)" || (gofmt -l . && exit 1)
+      - name: Vet
+        run: go vet ./...
+      - name: Test (race detector)
+        run: go test -race -count=1 ./...
+      - name: Build
+        run: go build -o bin/minisearch ./cmd/minisearch
+      - name: Smoke test on the Go standard library
+        run: |
+          ./bin/minisearch index -dir "$(go env GOROOT)/src" -ext .go -out gosrc.idx
+          ./bin/minisearch search -index gosrc.idx -n 3 '"binary search"'
+          ./bin/minisearch bench -index gosrc.idx -queries 500
