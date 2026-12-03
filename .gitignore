@@ -1,0 +1,15 @@
+# Build output
+bin/
+
+# Index files
+*.idx
+
+# Test artifacts
+coverage.out
+*.test
+*.prof
+
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store
