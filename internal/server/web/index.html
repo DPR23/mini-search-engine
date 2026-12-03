@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>minisearch</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="/" aria-label="minisearch home">mini<span>search</span></a>
+    <form id="search-form" class="search" role="search" autocomplete="off">
+      <div class="box">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <input id="q" name="q" type="search" placeholder="Search the index…" aria-label="Search"
+               aria-autocomplete="list" aria-controls="suggestions" aria-expanded="false" maxlength="256" autofocus>
+        <kbd>/</kbd>
+      </div>
+      <ul id="suggestions" class="suggestions" role="listbox" hidden></ul>
+    </form>
+  </header>
+
+  <main>
+    <section id="intro" class="intro">
+      <h1>Search smarter, not harder.</h1>
+      <p>Ranked with <strong>BM25</strong>, stemmed with <strong>Porter</strong>, served from a positional inverted index.</p>
+      <ul class="tips">
+        <li><code>binary search</code> any of the words, best matches first</li>
+        <li><code>"binary search"</code> exact phrase</li>
+        <li><code>search -linear</code> exclude a word</li>
+      </ul>
+    </section>
+    <p id="meta" class="meta" hidden></p>
+    <p id="dym" class="dym" hidden>Did you mean <a href="#" id="dym-link"></a>?</p>
+    <ol id="results" class="results"></ol>
+    <nav id="pager" class="pager" aria-label="Pagination" hidden>
+      <button id="prev" type="button">← Previous</button>
+      <span id="page-info"></span>
+      <button id="next" type="button">Next →</button>
+    </nav>
+  </main>
+
+  <footer id="footer" class="footer"></footer>
+  <script src="/app.js"></script>
+</body>
+</html>
